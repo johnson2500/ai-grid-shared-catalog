@@ -3,4 +3,5 @@ kind: Kustomization
 resources:
 - ../models/facebook-opt-125m/catalog
 - ../models/opt-125m-2/catalog
+- ../models/opt-125m-3/catalog
 - ../models/opt-125m/catalog
