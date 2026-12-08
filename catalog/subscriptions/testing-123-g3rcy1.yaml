@@ -1,0 +1,53 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 346c0f0026abde438e069d833e59c3c55f6c65ad7d76473d01fdc9d7c464748a
+    ai-grid/create-request-token-sha256: 8c969bac6d56d5626b1020ce27c8941a56b517a3a018310543d1efcc1771312d
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/description: cool beans
+    openshift.io/display-name: testing-123
+  name: testing-123-g3rcy1
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: facebook-opt-125m
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 100
+      window: 1h
+  - name: opt-125m
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  organization:
+    id: 794be26d-3139-4a1d-a642-dd030f754b26
+  owner:
+    groups:
+    - name: 794be26d-3139-4a1d-a642-dd030f754b26/testing group
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: cool beans
+    openshift.io/display-name: testing-123
+  labels:
+    ai-grid/subscription: testing-123-g3rcy1
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: testing-123-g3rcy1-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: facebook-opt-125m
+    namespace: models-as-a-service
+  - name: opt-125m
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 794be26d-3139-4a1d-a642-dd030f754b26/testing group
+    users: []
