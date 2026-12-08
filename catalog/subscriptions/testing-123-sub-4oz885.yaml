@@ -27,6 +27,7 @@ spec:
   owner:
     groups:
     - name: 794be26d-3139-4a1d-a642-dd030f754b26/shared
+    - name: system:cluster-admins
     users: []
   priority: 0
 ---
@@ -50,4 +51,5 @@ spec:
   subjects:
     groups:
     - name: 794be26d-3139-4a1d-a642-dd030f754b26/shared
+    - name: system:cluster-admins
     users: []

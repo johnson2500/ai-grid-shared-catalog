@@ -22,6 +22,7 @@ spec:
   owner:
     groups:
     - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/group1
+    - name: system:cluster-admins
     users: []
   priority: 1
 ---
@@ -43,4 +44,5 @@ spec:
   subjects:
     groups:
     - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/group1
+    - name: system:cluster-admins
     users: []
