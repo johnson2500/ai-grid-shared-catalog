@@ -2,5 +2,4 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - ../models/facebook-opt-125m/catalog
-- ../models/opt-125m-3/catalog
 - ../models/opt-125m/catalog
