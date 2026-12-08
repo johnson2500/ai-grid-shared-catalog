@@ -25,15 +25,17 @@ spec:
   template:
     containers:
     - env:
-      - name: OMP_NUM_THREADS
-        value: "4"
       - name: VLLM_CPU_KVCACHE_SPACE
-        value: "4"
-      image: registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:0ec0f5ff9a5ff263f58db0cfb19e3d7eef24b94c2d8629fe5145f5a8747e28c9
+        value: "1"
+      # Lab nodes block registry.redhat.io/rhaii; use the same public CPU image as opt-125m.
+      image: docker.io/vllm/vllm-openai-cpu:latest-x86_64
       name: main
       resources:
+        limits:
+          cpu: "1"
+          memory: 10Gi
         requests:
-          cpu: "4"
+          cpu: 100m
           memory: 8Gi
 ---
 apiVersion: networking.k8s.io/v1
