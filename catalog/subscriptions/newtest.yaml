@@ -28,7 +28,7 @@ spec:
     id: shared
   owner:
     groups:
-    - name: shared/system:cluster-admins
+    - name: system:cluster-admins
     - name: shared/testing
     users: []
   priority: 0
@@ -54,6 +54,6 @@ spec:
     namespace: models-as-a-service
   subjects:
     groups:
-    - name: shared/system:cluster-admins
+    - name: system:cluster-admins
     - name: shared/testing
     users: []

@@ -16,7 +16,7 @@ spec:
   owner:
     groups:
     - name: shared/admins
-    - name: shared/system:cluster-admins
+    - name: system:cluster-admins
     users: []
   priority: 0
 ---
@@ -37,5 +37,5 @@ spec:
   subjects:
     groups:
     - name: shared/admins
-    - name: shared/system:cluster-admins
+    - name: system:cluster-admins
     users: []
