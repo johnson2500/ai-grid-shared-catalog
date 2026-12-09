@@ -2,7 +2,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSSubscription
 metadata:
   annotations:
-    ai-grid/version: "2"
+    ai-grid/version: "3"
     openshift.io/description: New Testing
     openshift.io/display-name: newtest
   name: newtest
@@ -28,8 +28,8 @@ spec:
     id: shared
   owner:
     groups:
+    - name: shared/system:cluster-admins
     - name: shared/testing
-    - name: system:cluster-admins
     users: []
   priority: 0
 ---
@@ -54,6 +54,6 @@ spec:
     namespace: models-as-a-service
   subjects:
     groups:
+    - name: shared/system:cluster-admins
     - name: shared/testing
-    - name: system:cluster-admins
     users: []
