@@ -4,3 +4,4 @@ resources:
 - ../../models/facebook-opt-125m/deployment
 - ../../models/opt-125m-testing/deployment
 - ../../models/opt-125m/deployment
+- ../../models/smollm2-135m-instruct-gmurthy/deployment
