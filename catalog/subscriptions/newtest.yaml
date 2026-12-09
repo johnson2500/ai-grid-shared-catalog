@@ -1,0 +1,57 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/version: "0"
+    openshift.io/description: New Testing
+    openshift.io/display-name: newtest
+  name: newtest
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: new-model
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  - name: testing
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  - name: ui-smoke-model
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  organization:
+    id: shared
+  owner:
+    groups:
+    - name: shared/testing
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: New Testing
+    openshift.io/display-name: newtest
+  labels:
+    ai-grid/subscription: newtest
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: newtest-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: new-model
+    namespace: models-as-a-service
+  - name: testing
+    namespace: models-as-a-service
+  - name: ui-smoke-model
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: shared/testing
+    users: []
