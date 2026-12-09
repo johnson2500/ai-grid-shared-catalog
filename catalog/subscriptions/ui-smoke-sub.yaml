@@ -2,7 +2,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSSubscription
 metadata:
   annotations:
-    ai-grid/version: "2"
+    ai-grid/version: "3"
     openshift.io/display-name: UI smoke subscription
   name: ui-smoke-sub
   namespace: models-as-a-service
@@ -16,7 +16,7 @@ spec:
   owner:
     groups:
     - name: shared/admins
-    - name: system:cluster-admins
+    - name: shared/system:cluster-admins
     users: []
   priority: 0
 ---
@@ -37,5 +37,5 @@ spec:
   subjects:
     groups:
     - name: shared/admins
-    - name: system:cluster-admins
+    - name: shared/system:cluster-admins
     users: []
