@@ -4,3 +4,4 @@ models:
 - opt-125m-testing
 - smollm2-135m-instruct-gmurthy
 - testing
+- ui-smoke-model
