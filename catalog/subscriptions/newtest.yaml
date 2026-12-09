@@ -29,6 +29,7 @@ spec:
   owner:
     groups:
     - name: shared/testing
+    - name: system:cluster-admins
     users: []
   priority: 0
 ---
@@ -54,4 +55,5 @@ spec:
   subjects:
     groups:
     - name: shared/testing
+    - name: system:cluster-admins
     users: []
