@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: sno-03
-    ai-grid/version: "3"
+    ai-grid/version: "4"
     openshift.io/description: december 10
     openshift.io/display-name: december10
   labels:
@@ -13,7 +13,7 @@ metadata:
   namespace: ai-grid-internal-models
 spec:
   baseRefs:
-  - name: testin
+  - name: v3-6-0-kserve-config-llm-template-cpu
   model:
     name: dec
     uri: hf://ibm-granite/granite-3.3-2b-instruct
