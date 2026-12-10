@@ -1,0 +1,43 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/version: "0"
+    openshift.io/description: second attempt
+    openshift.io/display-name: dec102
+  name: dec102
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: dec
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  organization:
+    id: tenant1
+  owner:
+    groups:
+    - name: tenant1/ai-grid-users
+    users: []
+  priority: 1
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: second attempt
+    openshift.io/display-name: dec102
+  labels:
+    ai-grid/subscription: dec102
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: dec102-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: dec
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: tenant1/ai-grid-users
+    users: []
