@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: ""
-    ai-grid/version: "4"
+    ai-grid/version: "5"
     openshift.io/description: Testing
     openshift.io/display-name: testing
   labels:
