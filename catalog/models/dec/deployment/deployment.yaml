@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: sno-03
-    ai-grid/version: "5"
+    ai-grid/version: "6"
     openshift.io/description: december 10
     openshift.io/display-name: december10
   labels:
@@ -29,15 +29,15 @@ spec:
     containers:
     - env:
       - name: VLLM_CPU_KVCACHE_SPACE
-        value: "1"
+        value: "12"
       - name: OMP_NUM_THREADS
         value: "4"
       image: docker.io/vllm/vllm-openai-cpu:latest-x86_64
       name: main
       resources:
         requests:
-          cpu: "1"
-          memory: 8Gi
+          cpu: "4"
+          memory: 16Gi
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
