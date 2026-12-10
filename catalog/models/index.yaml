@@ -1,7 +1,6 @@
 models:
 - dec
 - facebook-opt-125m
-- new-model
 - opt-125m
 - opt-125m-testing
 - smollm2-135m-instruct-gmurthy
