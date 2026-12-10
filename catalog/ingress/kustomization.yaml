@@ -5,5 +5,4 @@ resources:
 - ../models/opt-125m-testing/catalog
 - ../models/opt-125m/catalog
 - ../models/smollm2-135m-instruct-gmurthy/catalog
-- ../models/testing/catalog
 - ../models/ui-smoke-model/catalog

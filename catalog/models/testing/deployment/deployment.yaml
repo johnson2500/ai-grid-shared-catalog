@@ -2,8 +2,8 @@ apiVersion: serving.kserve.io/v1alpha2
 kind: LLMInferenceService
 metadata:
   annotations:
-    ai-grid/clusters: sno-03
-    ai-grid/version: "1"
+    ai-grid/clusters: ""
+    ai-grid/version: "2"
     openshift.io/description: testing description
     openshift.io/display-name: Testing display anme
   labels:
@@ -14,7 +14,7 @@ metadata:
 spec:
   model:
     name: testing
-    uri: hf://testin/123
+    uri: ""
   replicas: 1
   router:
     gateway:
@@ -25,10 +25,6 @@ spec:
   template:
     containers:
     - name: main
-      resources:
-        requests:
-          cpu: "2"
-          memory: 8Gi
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

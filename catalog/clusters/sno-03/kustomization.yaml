@@ -5,5 +5,4 @@ resources:
 - ../../models/opt-125m-testing/deployment
 - ../../models/opt-125m/deployment
 - ../../models/smollm2-135m-instruct-gmurthy/deployment
-- ../../models/testing/deployment
 - ../../models/ui-smoke-model/deployment
