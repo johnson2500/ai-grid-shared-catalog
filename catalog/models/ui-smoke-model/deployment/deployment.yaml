@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: ""
-    ai-grid/version: "3"
+    ai-grid/version: "4"
     openshift.io/display-name: UI smoke model
   labels:
     ai-grid/model: ui-smoke-model
