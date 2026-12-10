@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: ""
-    ai-grid/version: "1"
+    ai-grid/version: "2"
     openshift.io/display-name: UI smoke model
   labels:
     ai-grid/model: ui-smoke-model
@@ -13,7 +13,7 @@ metadata:
 spec:
   model:
     name: ui-smoke-model
-    uri: hf://ibm-granite/granite-3.3-2b-instruct
+    uri: ""
   replicas: 0
   router:
     gateway:
