@@ -1,4 +1,5 @@
 models:
+- dec
 - facebook-opt-125m
 - new-model
 - opt-125m
