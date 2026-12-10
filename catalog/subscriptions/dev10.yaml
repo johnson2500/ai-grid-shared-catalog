@@ -2,7 +2,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSSubscription
 metadata:
   annotations:
-    ai-grid/version: "4"
+    ai-grid/version: "5"
     openshift.io/description: dec10
     openshift.io/display-name: dev10
   name: dev10
