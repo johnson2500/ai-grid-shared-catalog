@@ -2,4 +2,3 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - ../models/dec/catalog
-- ../models/smollm2-135m-instruct/catalog
