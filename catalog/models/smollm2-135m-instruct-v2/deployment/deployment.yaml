@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: sno-03
-    ai-grid/version: "455"
+    ai-grid/version: "456"
     openshift.io/description: SmolLM2 135M instruction-tuned model, CPU runtime
     openshift.io/display-name: SmolLM2-135M-Instruct v2
   labels:
