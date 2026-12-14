@@ -18,7 +18,7 @@ spec:
     id: tenant1
   owner:
     groups:
-    - name: tenant1/ai-grid-users
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/ai-grid-users
     users: []
   priority: 1
 ---
@@ -39,5 +39,5 @@ spec:
     namespace: models-as-a-service
   subjects:
     groups:
-    - name: tenant1/ai-grid-users
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/ai-grid-users
     users: []
