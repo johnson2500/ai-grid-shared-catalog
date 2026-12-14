@@ -2,7 +2,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSSubscription
 metadata:
   annotations:
-    ai-grid/version: "0"
+    ai-grid/version: "1"
     openshift.io/description: Access to SmolLM2-135M-Instruct v2 deployed on SNO-03.
     openshift.io/display-name: tenant1-smollm2-135m-instruct-v2
   name: tenant1-smollm2-135m-instruct-v2
