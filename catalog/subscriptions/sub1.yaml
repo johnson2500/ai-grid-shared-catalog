@@ -1,0 +1,45 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/version: "0"
+    openshift.io/display-name: sub1
+  name: sub1
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: sk
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  organization:
+    id: 37f55a0b-301d-45f7-9013-b18322c04463
+  owner:
+    groups:
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/ai-grid-admins
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/ai-grid-users
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/my_group
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: sub1
+  labels:
+    ai-grid/subscription: sub1
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: sub1-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: sk
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/ai-grid-admins
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/ai-grid-users
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/my_group
+    users: []
