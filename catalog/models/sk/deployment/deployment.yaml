@@ -1,0 +1,60 @@
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  annotations:
+    ai-grid/clusters: sno-03
+    ai-grid/version: "1"
+    openshift.io/description: sk
+    openshift.io/display-name: sk
+  labels:
+    ai-grid/model: sk
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: sk
+  namespace: ai-grid-internal-models
+spec:
+  baseRefs:
+  - name: v3-6-0-kserve-config-llm-template-cpu
+  model:
+    name: sk
+    uri: hf://HuggingFaceTB/SmolLM2-135M-Instruct
+  replicas: 1
+  router:
+    gateway:
+      refs:
+      - name: openshift-ai-inference
+        namespace: openshift-ingress
+    route: {}
+    scheduler: {}
+  template:
+    containers:
+    - image: docker.io/vllm/vllm-openai-cpu:latest-x86_64
+      name: main
+      resources:
+        requests:
+          cpu: "2"
+          memory: 8Gi
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    ai-grid/model: sk
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: sk-grid
+  namespace: ai-grid-internal-models
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: redhat-ai-grid
+    ports:
+    - port: 8000
+      protocol: TCP
+    - port: 9090
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: sk
+  policyTypes:
+  - Ingress
