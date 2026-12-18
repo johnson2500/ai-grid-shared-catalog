@@ -3,4 +3,3 @@ kind: Kustomization
 resources:
 - ../models/dec/catalog
 - ../models/sk/catalog
-- ../models/smollm2-135m-instruct-v2/catalog
