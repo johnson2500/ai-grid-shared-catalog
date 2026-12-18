@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: sno-03
-    ai-grid/version: "718"
+    ai-grid/version: "719"
     openshift.io/description: sk
     openshift.io/display-name: sk
   labels:
