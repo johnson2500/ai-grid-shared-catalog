@@ -4,7 +4,7 @@ metadata:
   annotations:
     ai-grid/create-request-fingerprint-sha256: bb754752b5f21df5757b1d0e5399feba2c6ba69966d7ba0eb32d4c358db99c12
     ai-grid/create-request-token-sha256: 1650478a06a60483631deb5e57058310348ce1676f41868011e396a5085fbf50
-    ai-grid/version: "2"
+    ai-grid/version: "3"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
     openshift.io/description: testing
     openshift.io/display-name: testing
@@ -13,11 +13,6 @@ metadata:
 spec:
   modelRefs:
   - name: opt-125m
-    namespace: models-as-a-service
-    tokenRateLimits:
-    - limit: 1000
-      window: 1h
-  - name: smollm2-135m-instruct
     namespace: models-as-a-service
     tokenRateLimits:
     - limit: 1000
@@ -50,8 +45,6 @@ metadata:
 spec:
   modelRefs:
   - name: opt-125m
-    namespace: models-as-a-service
-  - name: smollm2-135m-instruct
     namespace: models-as-a-service
   - name: opt-125m-arik-test
     namespace: models-as-a-service
