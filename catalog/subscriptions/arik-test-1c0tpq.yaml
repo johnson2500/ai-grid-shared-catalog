@@ -1,0 +1,51 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 6f2133013ccc60ab764c5618cc8892c9ebacdcfbcd5aad628a4ca6acef17fe04
+    ai-grid/create-request-token-sha256: 6c8625f23143edf1332708ff83035f1d1e1b6e0c1b91ffb04c0bf2acbb051e62
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/display-name: arik-test
+  name: arik-test-1c0tpq
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: opt-125m-test
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 111
+      window: 1h
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 44
+      window: 4m
+  organization:
+    id: 01a048d3-7f15-45f0-b4fc-22bfe2c5f3bd
+  owner:
+    groups:
+    - name: 01a048d3-7f15-45f0-b4fc-22bfe2c5f3bd/arik-test
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: arik-test
+  labels:
+    ai-grid/subscription: arik-test-1c0tpq
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: arik-test-1c0tpq-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: opt-125m-test
+    namespace: models-as-a-service
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 01a048d3-7f15-45f0-b4fc-22bfe2c5f3bd/arik-test
+    users: []
