@@ -1,0 +1,53 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: e2bac0d099170753ec600528ebeab42218b724fd3e5cd39ca038368464f55d60
+    ai-grid/create-request-token-sha256: 51ab4376755de1a86dba8f79ed03e839d6e042f713573507a405104060b485dc
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/description: SmolLM2-135M-Instruct-subscription
+    openshift.io/display-name: SmolLM2-135M-Instruct-subscription
+  name: smollm2-135m-instruct-subscription-sqhef1
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 100
+      window: 1h
+  - name: opt-125m
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 100
+      window: 1h
+  organization:
+    id: 37f55a0b-301d-45f7-9013-b18322c04463
+  owner:
+    groups:
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/ai-grid-users
+    users: []
+  priority: 1
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: SmolLM2-135M-Instruct-subscription
+    openshift.io/display-name: SmolLM2-135M-Instruct-subscription
+  labels:
+    ai-grid/subscription: smollm2-135m-instruct-subscription-sqhef1
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: smollm2-135m-instruct-subscription-sqhef1-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+  - name: opt-125m
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 37f55a0b-301d-45f7-9013-b18322c04463/ai-grid-users
+    users: []
