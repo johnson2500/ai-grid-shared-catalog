@@ -1,0 +1,51 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 23ca815997a8e07ee7874557e07e6cdf6e2d4986d68bdb13c6759f74a0f89431
+    ai-grid/create-request-token-sha256: 0faa26234af7ad991c9dda307bbdffbc7eac599b6b96858099691f690737967a
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/display-name: arik-tenant-subscription
+  name: arik-tenant-subscription-enx1tn
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: opt-125m
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  organization:
+    id: 6d678b1f-a25a-467a-9da1-6e395066125d
+  owner:
+    groups:
+    - name: 6d678b1f-a25a-467a-9da1-6e395066125d/arik-org-group
+    users: []
+  priority: 10
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: arik-tenant-subscription
+  labels:
+    ai-grid/subscription: arik-tenant-subscription-enx1tn
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: arik-tenant-subscription-enx1tn-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: opt-125m
+    namespace: models-as-a-service
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 6d678b1f-a25a-467a-9da1-6e395066125d/arik-org-group
+    users: []
