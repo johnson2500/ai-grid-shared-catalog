@@ -4,7 +4,7 @@ metadata:
   annotations:
     ai-grid/create-request-fingerprint-sha256: 23ca815997a8e07ee7874557e07e6cdf6e2d4986d68bdb13c6759f74a0f89431
     ai-grid/create-request-token-sha256: 0faa26234af7ad991c9dda307bbdffbc7eac599b6b96858099691f690737967a
-    ai-grid/version: "4"
+    ai-grid/version: "5"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
     openshift.io/display-name: arik-tenant-subscription
   name: arik-tenant-subscription-enx1tn
@@ -19,7 +19,7 @@ spec:
   - name: smollm2-135m-instruct
     namespace: models-as-a-service
     tokenRateLimits:
-    - limit: 1200
+    - limit: 1201
       window: 1h
   organization:
     id: 6d678b1f-a25a-467a-9da1-6e395066125d
