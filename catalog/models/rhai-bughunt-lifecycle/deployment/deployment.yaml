@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: sno-03
-    ai-grid/version: "1"
+    ai-grid/version: "2"
   labels:
     ai-grid/model: rhai-bughunt-lifecycle
     app.kubernetes.io/managed-by: ai-grid-provider-backend
@@ -28,6 +28,8 @@ spec:
         value: "4"
       - name: VLLM_CPU_KVCACHE_SPACE
         value: "4"
+      - name: BUGHUNT_MARKER
+        value: "1"
       image: docker.io/vllm/vllm-openai-cpu:latest-x86_64
       name: main
       resources:
