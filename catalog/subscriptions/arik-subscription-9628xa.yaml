@@ -1,0 +1,46 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 2e97e8293b896459e0dd46b14ff5ad72bfe7086ac30eae47b4c6706576aec528
+    ai-grid/create-request-token-sha256: 889561133cc885d4d63005d36694b4f415b049fbea20a64a7b6e1548f02b8490
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/description: arik-subscription
+    openshift.io/display-name: arik-subscription
+  name: arik-subscription-9628xa
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 100
+      window: 1h
+  organization:
+    id: 6d678b1f-a25a-467a-9da1-6e395066125d
+  owner:
+    groups:
+    - name: 6d678b1f-a25a-467a-9da1-6e395066125d/arik-org-group
+    users: []
+  priority: 10
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: arik-subscription
+    openshift.io/display-name: arik-subscription
+  labels:
+    ai-grid/subscription: arik-subscription-9628xa
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: arik-subscription-9628xa-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 6d678b1f-a25a-467a-9da1-6e395066125d/arik-org-group
+    users: []
