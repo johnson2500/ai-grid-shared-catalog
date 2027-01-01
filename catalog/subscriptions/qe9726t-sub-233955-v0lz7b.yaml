@@ -4,7 +4,7 @@ metadata:
   annotations:
     ai-grid/create-request-fingerprint-sha256: dd7f4e8799a75136d7255184623a566676d3f2bf19c7e03ce1541ea2d1e98b81
     ai-grid/create-request-token-sha256: b592d615ea3e9f58ba12864f8cc9f88d7a02357b4b5c2dfef324748c0b299cb8
-    ai-grid/version: "1"
+    ai-grid/version: "2"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
     openshift.io/display-name: qe9726t-sub-233955
   name: qe9726t-sub-233955-v0lz7b
@@ -20,7 +20,7 @@ spec:
     id: 7870264b-f87d-49ba-afc4-9a5b2a3a060c
   owner:
     groups:
-    - name: 7870264b-f87d-49ba-afc4-9a5b2a3a060c/ai-grid-users
+    - name: 7870264b-f87d-49ba-afc4-9a5b2a3a060c/qe9726t-revoked
     users: []
   priority: 0
 ---
@@ -40,5 +40,5 @@ spec:
     namespace: models-as-a-service
   subjects:
     groups:
-    - name: 7870264b-f87d-49ba-afc4-9a5b2a3a060c/ai-grid-users
+    - name: 7870264b-f87d-49ba-afc4-9a5b2a3a060c/qe9726t-revoked
     users: []
