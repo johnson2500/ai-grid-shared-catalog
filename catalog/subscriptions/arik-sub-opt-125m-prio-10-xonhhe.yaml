@@ -4,9 +4,9 @@ metadata:
   annotations:
     ai-grid/create-request-fingerprint-sha256: 54a44c65390d1f88ece2494d43da332fb6fbc1efd46e06dcf65ca34d7a5ccaea
     ai-grid/create-request-token-sha256: e4435807447bf1783468fc403437b2b408549a624c4dc1540e93b1ddad7e6ce6
-    ai-grid/version: "1"
+    ai-grid/version: "2"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
-    openshift.io/display-name: arik-sub-opt-125m-prio-10
+    openshift.io/display-name: arik-sub-opt-125m-prio-1000000
   name: arik-sub-opt-125m-prio-10-xonhhe
   namespace: models-as-a-service
 spec:
@@ -28,7 +28,7 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSAuthPolicy
 metadata:
   annotations:
-    openshift.io/display-name: arik-sub-opt-125m-prio-10
+    openshift.io/display-name: arik-sub-opt-125m-prio-1000000
   labels:
     ai-grid/subscription: arik-sub-opt-125m-prio-10-xonhhe
     app.kubernetes.io/managed-by: ai-grid-provider-backend
