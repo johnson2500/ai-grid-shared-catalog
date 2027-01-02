@@ -1,0 +1,44 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 54a44c65390d1f88ece2494d43da332fb6fbc1efd46e06dcf65ca34d7a5ccaea
+    ai-grid/create-request-token-sha256: e4435807447bf1783468fc403437b2b408549a624c4dc1540e93b1ddad7e6ce6
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/display-name: arik-sub-opt-125m-prio-10
+  name: arik-sub-opt-125m-prio-10-xonhhe
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: opt-125m
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000000000
+      window: 120s
+  organization:
+    id: 6d678b1f-a25a-467a-9da1-6e395066125d
+  owner:
+    groups:
+    - name: 6d678b1f-a25a-467a-9da1-6e395066125d/arik-org-group
+    users: []
+  priority: 1000000
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: arik-sub-opt-125m-prio-10
+  labels:
+    ai-grid/subscription: arik-sub-opt-125m-prio-10-xonhhe
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: arik-sub-opt-125m-prio-10-xonhhe-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: opt-125m
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 6d678b1f-a25a-467a-9da1-6e395066125d/arik-org-group
+    users: []
